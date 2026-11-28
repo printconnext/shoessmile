@@ -1,2 +1,34 @@
 # shoessmile
 
+Sale pages for Shoes Smile Shoe Cleaning Powder, one page per Amazon AU pack:
+
+| Page | Pack | ASIN |
+| --- | --- | --- |
+| `shoe-cleaning-powder.html` | Single sachet | B0HDC34KTR |
+| `shoe-cleaning-powder-5-pack.html` | 5 Pack | B0HDBZ4NKT |
+| `shoe-cleaning-powder-10-pack.html` | 10 Pack | B0HCTLCY1M |
+| `index.html` | Pack chooser linking to the three pages | |
+
+Every buy button links to the pack's Amazon AU listing. The pages show no prices.
+
+Colours, type and components follow the Shoes Smile design system: https://claude.ai/artifact/CotdU3Er4cCs5MvMhxJABk
+
+## Editing
+
+The HTML pages are generated. Change copy or product facts in `scripts/build.py` and styles in `assets/css/styles.css`, then rebuild:
+
+```
+python scripts/build.py
+```
+
+## Preview
+
+```
+python -m http.server 5173
+```
+
+Then open http://localhost:5173/.
+
+## Deploying
+
+The site is static. Upload the repo root (HTML files and `assets/`) to any static host. `scripts/` and `.claude/` aren't needed online.
