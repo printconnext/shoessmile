@@ -1,11 +1,17 @@
-# Shoes Smile — Hostinger (Apache) settings for shoessmile.store
+# Shoes Smile — Hostinger (Apache) settings
+# Served on shoessmile.store (main) and shoessmile.online (mirror).
+# Pages declare https://shoessmile.store as canonical, so search engines
+# credit the main domain.
 
 RewriteEngine On
 
-# Always use https://shoessmile.store (no www)
-RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} ^www\. [NC]
-RewriteRule ^ https://shoessmile.store%{REQUEST_URI} [L,R=301]
+# www → bare domain, on whichever domain was requested
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# http → https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Never serve repo tooling if it ever lands on the server
 RedirectMatch 404 ^/(scripts|\.claude|\.git)(/|$)
