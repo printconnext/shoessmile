@@ -1,5 +1,6 @@
 # Shoes Smile — Hostinger (Apache) settings
-# Served on shoessmile.store (main) and shoessmile.online (mirror).
+# Served on shoessmile.store (main); shoessmile.online and shoessmile.shop are
+# parked on the same site and show the same files.
 # Pages declare https://shoessmile.store as canonical, so search engines
 # credit the main domain.
 

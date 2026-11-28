@@ -31,10 +31,10 @@ Then open http://localhost:5173/.
 
 ## Deploying
 
-Live at https://shoessmile.store, a PHP/HTML website on the Hostinger Business Web Hosting plan.
+Live at https://shoessmile.store, a PHP/HTML website on the Hostinger Business Web Hosting plan. https://shoessmile.online and https://shoessmile.shop are parked domains on the same website (hPanel → shoessmile.store → Domains → Parked domains), so they serve the same files and one upload updates all three.
 
 1. `python scripts/build.py`
 2. `python scripts/package.py` writes `dist/shoessmile-site.zip`, which holds only the pages, `assets/` and `.htaccess`.
 3. In hPanel, open shoessmile.store → File Manager, upload the zip to `public_html` and extract it with "Overwrite existing files" on. Set the destination to the home folder and the folder name to `public_html`. Then delete the zip.
 
-`.htaccess` redirects http and www to `https://shoessmile.store` and returns 404 for repo tooling paths.
+`.htaccess` redirects http to https and www to the bare domain on whichever domain was requested, and returns 404 for repo tooling paths. Every page names `https://shoessmile.store` as canonical.
