@@ -9,7 +9,7 @@ Sale pages for Shoes Smile Shoe Cleaning Powder, one page per Amazon AU pack:
 | `shoe-cleaning-powder-10-pack.html` | 10 Pack | B0HCTLCY1M |
 | `index.html` | Pack chooser linking to the three pages | |
 
-Every buy button links to the pack's Amazon AU listing. The pages show no prices.
+Every buy button links to the pack's listing on amazon.com (product facts were taken from the Amazon AU listings). The pages show no prices.
 
 Colours, type and components follow the Shoes Smile design system: https://claude.ai/artifact/CotdU3Er4cCs5MvMhxJABk
 

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # changes whenever styles.css changes, so browsers fetch the new stylesheet
 CSS_VERSION = hashlib.md5((ROOT / "assets/css/styles.css").read_bytes()).hexdigest()[:8]
 SITE_URL = "https://shoessmile.store"
-AMAZON = "https://www.amazon.com.au/dp/{asin}"
+AMAZON = "https://www.amazon.com/dp/{asin}"
 STORE_NAME = "Shoes Smile"
 
 # Facts come from the Amazon AU listings (checked 2026-11-28). No prices: the
@@ -22,8 +22,6 @@ PRODUCTS = [
     {
         "slug": "shoe-cleaning-powder",
         "asin": "B0HDC34KTR",
-        "buy": "https://www.amazon.com/dp/B0HDC34KTR",
-        "store": "Amazon",
         "name": "Shoe Cleaning Powder",
         "pack": "Single sachet",
         "count": 1,
@@ -122,7 +120,7 @@ def stars(value):
 
 
 def buy_url(p):
-    return p.get("buy") or AMAZON.format(asin=p["asin"])
+    return AMAZON.format(asin=p["asin"])
 
 
 # ---------------------------------------------------------------- sections
@@ -419,7 +417,7 @@ def final(p):
     <img src="assets/img/logo-lockup.webp" alt="Shoes Smile mascot logo" width="640" height="640" loading="lazy">
     <div>
       <h2 id="final-title">Stop Scrubbing. <span>Start Soaking.</span></h2>
-      <p>{escape(p["pack"])} · {p["count"]} sachet{"s" if p["count"] > 1 else ""} · sold on {p.get("store", "Amazon Australia")} by the Shoes Smile store.</p>
+      <p>{escape(p["pack"])} · {p["count"]} sachet{"s" if p["count"] > 1 else ""} · sold on Amazon by the Shoes Smile store.</p>
     </div>
     <a class="btn btn--accent" href="{buy_url(p)}" target="_blank" rel="noopener">Check Price on Amazon {icon("external")}</a>
   </div>
