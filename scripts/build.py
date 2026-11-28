@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # changes whenever styles.css changes, so browsers fetch the new stylesheet
 CSS_VERSION = hashlib.md5((ROOT / "assets/css/styles.css").read_bytes()).hexdigest()[:8]
+SITE_URL = "https://shoessmile.store"
 AMAZON = "https://www.amazon.com.au/dp/{asin}"
 STORE_NAME = "Shoes Smile"
 
@@ -123,7 +124,8 @@ def buy_url(p):
 
 
 # ---------------------------------------------------------------- sections
-def head(title, desc, og_img):
+def head(title, desc, og_img, page):
+    url = f"{SITE_URL}/" if page == "index.html" else f"{SITE_URL}/{page}"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -131,9 +133,12 @@ def head(title, desc, og_img):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="product">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
-<meta property="og:image" content="assets/img/{og_img}">
+<meta property="og:image" content="{SITE_URL}/assets/img/{og_img}">
 <meta name="theme-color" content="#021b7b">
 <link rel="icon" href="assets/img/logo-lockup.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,7 +158,7 @@ def header(cta_url):
       <a href="#packs">Packs</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn--accent" href="{cta_url}" target="_blank" rel="noopener">Check Price<span class="wide-only">&nbsp;on Amazon</span></a>
+    <a class="btn btn--accent" href="{cta_url}" target="_blank" rel="noopener">Check Price<span class="wide-only">on Amazon</span></a>
   </div>
 </header>"""
 
@@ -437,7 +442,7 @@ def jsonld(p):
         "name": f'{STORE_NAME} {p["name"]}',
         "brand": {"@type": "Brand", "name": STORE_NAME},
         "sku": p["asin"],
-        "image": f'assets/img/{p["img"]}',
+        "image": f'{SITE_URL}/assets/img/{p["img"]}',
         "description": "No-scrub soak for fabric sneakers and trainers. One sachet in about 5 litres of water cleans one pair in 30 minutes.",
         "url": buy_url(p),
     }
@@ -450,7 +455,7 @@ def product_page(p):
     title = f'{STORE_NAME} {p["name"]} | No-Scrub Sneaker Soak'
     desc = f'{p["pack"]} of {STORE_NAME} shoe cleaning powder. Soak fabric sneakers for 30 minutes in about 5 litres of water. No brush, no scrubbing, colour-safe.'
     return "\n".join([
-        head(title, desc, p["img"]), jsonld(p), "</head>\n<body>", sprite(), header(buy_url(p)),
+        head(title, desc, p["img"], f'{p["slug"]}.html'), jsonld(p), "</head>\n<body>", sprite(), header(buy_url(p)),
         '<main id="main">', hero(p), strip(), proof(), how(), why(), works_on(), lifestyle(), reviews(p), packs(p), details_faq(p), final(p), "</main>",
         footer(), "</body>\n</html>\n",
     ])
@@ -479,7 +484,7 @@ def index_page():
 </section>
 </main>"""
     hdr = header(buy_url(PRODUCTS[0])).replace('<a href="#how">How It Works</a>\n      <a href="#works-on">Works On</a>\n      ', "").replace('\n      <a href="#faq">FAQ</a>', "")
-    return "\n".join([head(title, desc, "pack-1.jpg"), "</head>\n<body>", sprite(), hdr, body, footer(), "</body>\n</html>\n"])
+    return "\n".join([head(title, desc, "pack-1.jpg", "index.html"), "</head>\n<body>", sprite(), hdr, body, footer(), "</body>\n</html>\n"])
 
 
 if __name__ == "__main__":

@@ -31,4 +31,10 @@ Then open http://localhost:5173/.
 
 ## Deploying
 
-The site is static. Upload the repo root (HTML files and `assets/`) to any static host. `scripts/` and `.claude/` aren't needed online.
+Live at https://shoessmile.store, a PHP/HTML website on the Hostinger Business Web Hosting plan.
+
+1. `python scripts/build.py`
+2. `python scripts/package.py` writes `dist/shoessmile-site.zip`, which holds only the pages, `assets/` and `.htaccess`.
+3. In hPanel, open shoessmile.store → File Manager, upload the zip to `public_html` and extract it with "Overwrite existing files" on. Set the destination to the home folder and the folder name to `public_html`. Then delete the zip.
+
+`.htaccess` redirects http and www to `https://shoessmile.store` and returns 404 for repo tooling paths.
