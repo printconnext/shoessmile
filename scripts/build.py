@@ -22,6 +22,8 @@ PRODUCTS = [
     {
         "slug": "shoe-cleaning-powder",
         "asin": "B0HDC34KTR",
+        "buy": "https://www.amazon.com/dp/B0HDC34KTR",
+        "store": "Amazon",
         "name": "Shoe Cleaning Powder",
         "pack": "Single sachet",
         "count": 1,
@@ -120,7 +122,7 @@ def stars(value):
 
 
 def buy_url(p):
-    return AMAZON.format(asin=p["asin"])
+    return p.get("buy") or AMAZON.format(asin=p["asin"])
 
 
 # ---------------------------------------------------------------- sections
@@ -417,7 +419,7 @@ def final(p):
     <img src="assets/img/logo-lockup.webp" alt="Shoes Smile mascot logo" width="640" height="640" loading="lazy">
     <div>
       <h2 id="final-title">Stop Scrubbing. <span>Start Soaking.</span></h2>
-      <p>{escape(p["pack"])} · {p["count"]} sachet{"s" if p["count"] > 1 else ""} · sold on Amazon Australia by the Shoes Smile store.</p>
+      <p>{escape(p["pack"])} · {p["count"]} sachet{"s" if p["count"] > 1 else ""} · sold on {p.get("store", "Amazon Australia")} by the Shoes Smile store.</p>
     </div>
     <a class="btn btn--accent" href="{buy_url(p)}" target="_blank" rel="noopener">Check Price on Amazon {icon("external")}</a>
   </div>
